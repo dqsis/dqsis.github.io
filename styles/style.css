@@ -154,15 +154,21 @@ a:hover {
 /* ── ASCII hero (figlet "dqsis.com") ── */
 .ascii-title pre {
   font-family: var(--font-body);
-  font-size: clamp(0.45rem, 1.5vw, 0.6rem);
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: clamp(0.4rem, 1.45vw, 0.7rem);
+  font-weight: 400;
+  line-height: 1.2;             /* tight enough for the block glyphs to join */
+  -webkit-text-stroke: 0.08em;  /* hairline in currentColor closes seams between blocks */
   color: var(--logo-orange);
   margin: 0;
   max-width: 100%;
   overflow: hidden;              /* never a scrollbar, even if a font runs wide */
   -webkit-text-size-adjust: 100%; /* stop mobile Safari/Chrome from inflating it */
   text-size-adjust: 100%;
+}
+
+/* box-drawing "shadow" behind the ANSI Shadow block letters */
+.ascii-title .ascii-shadow {
+  color: var(--logo-orange);
 }
 
 /* ── Home intro: subtitle + round headshot (as on the CV) ── */
