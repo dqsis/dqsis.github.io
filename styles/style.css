@@ -29,6 +29,7 @@
   --terracotta:  #d0772b;
   --logo-orange: #EF8017;  /* sampled from the logo icon */
   --pink:        #CE5D97;
+  --purple:      #5E409D;
 
   /* legacy aliases still referenced by per-page <style> blocks */
   --stone:       var(--bg);
@@ -328,6 +329,12 @@ a:hover {
   background: color-mix(in srgb, var(--cyan) 12%, var(--bg));
 }
 .card-cyan h3 { color: color-mix(in srgb, var(--cyan) 72%, var(--ink)); }
+
+.card-purple {
+  border: 1px solid var(--purple);
+  background: color-mix(in srgb, var(--purple) 10%, var(--bg));
+}
+.card-purple h3 { color: var(--purple); }
 
 /* ── Checklist ── */
 .checklist {

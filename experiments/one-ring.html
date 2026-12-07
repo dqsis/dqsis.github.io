@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One Ring to Track Them All — DQSIS</title>
+<link rel="stylesheet" href="../styles/style.css?v=2026-12-07" />
+<link rel="icon" type="image/png" href="/images/groupworkout_icon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root { --accent: var(--purple); }
+
+  .content { margin-bottom: 2rem; }
+
+  /* ── Sleep-stage strip ── */
+  .stages { display: flex; gap: 3px; margin-top: 1.25rem; max-width: 320px; }
+  .stages span { height: 10px; display: inline-block; }
+
+  /* ── CTA row ── */
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    margin-bottom: 3rem;
+  }
+  .cta-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .cta-link:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-note {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-bottom: 2rem;
+  }
+  .section-note code, .points code, .stack-value code {
+    font-size: 0.8rem;
+    background: var(--panel);
+    padding: 1px 5px;
+  }
+
+  /* ── Stack grid ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 500px) { .stack-grid { grid-template-columns: 1fr; } }
+  .stack-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+  }
+  .stack-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stack-value {
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* ── Points ── */
+  .points { list-style: none; margin-bottom: 3rem; max-width: 62ch; }
+  .points li {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    padding: 6px 0 6px 1.1rem;
+    position: relative;
+  }
+  .points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .points li strong { color: var(--ink); }
+
+  /* ── Screenshots placeholder ── */
+  .screens-pending {
+    border: 1px dashed var(--border);
+    padding: 28px 20px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem 4rem; }
+    .site-header { padding: 1.25rem 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Site header -->
+  <header class="site-header">
+    <a href="https://dqsis.com" class="site-logo" target="_blank" rel="noopener">
+      <img src="https://dqsis.com/images/groupworkout_icon.png" alt="DQSIS logo">
+      <span class="site-logo-name">DQSIS<span class="site-logo-sub">Dimitrios Kiousis</span></span>
+    </a>
+    <span class="site-nav">Experiments</span>
+  </header>
+
+  <!-- Page header -->
+  <header class="header">
+    <p class="eyebrow">Hardware · Side Project</p>
+    <h1 class="title">One Ring to Track Them All.<br><em>My Sleep, Off a Cheap Ring.</em></h1>
+    <p class="subtitle">A 500-kronor smart ring, a laptop and a reverse-engineered Bluetooth protocol. I pull my sleep, heart rate, blood oxygen and steps off the ring myself, keep them on my own machine and look at them on a dashboard I built.</p>
+    <div class="stages" aria-hidden="true">
+      <span style="flex:3;background:var(--cyan)"></span><span style="flex:2;background:var(--blue)"></span><span style="flex:2;background:var(--purple)"></span><span style="flex:1;background:var(--terracotta)"></span><span style="flex:4;background:var(--cyan)"></span><span style="flex:2;background:var(--purple)"></span><span style="flex:1;background:var(--blue)"></span>
+    </div>
+    <div class="cta-row">
+      <a class="cta-link" href="https://github.com/dqsis/one-ring-to-track-them-all" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <!-- What it is -->
+    <p class="section-label">What it is</p>
+    <p class="section-note">
+      I wanted to know how I sleep and how my body recovers from training, without another subscription. The Colmi R02 is about as cheap as smart rings get, and it has a big advantage: people have worked out how it talks over Bluetooth. So the ring does the measuring, and a small Python tool on my laptop collects what it has stored. The ring still works with the vendor's phone app for everyday glances. The laptop keeps my own copy, in a local database, with no cloud in between.
+    </p>
+    <ul class="points">
+      <li><strong>Sleep:</strong> each night's start, end and stages (deep, light, REM, awake), with a timeline of last night and stacked bars for the last 30.</li>
+      <li><strong>Heart rate:</strong> a reading every 15 minutes, plus a resting heart rate for each night: the lowest one-hour average between midnight and 08:00.</li>
+      <li><strong>Blood oxygen:</strong> hourly SpO2 overnight, averaged per night.</li>
+      <li><strong>Steps:</strong> daily totals and distance.</li>
+      <li><strong>One command:</strong> <code>ring</code> connects, pulls everything new, sets the ring's clock and opens the dashboard. It takes about a minute.</li>
+    </ul>
+
+    <!-- The tricky parts -->
+    <p class="section-label">What made it interesting</p>
+    <ul class="points">
+      <li><strong>The ring hides its sleep data.</strong> The open-source Python client reads heart rate and steps, but not sleep. Sleep and SpO2 history sit behind a second Bluetooth service the client never touches. I ported that part from <a href="https://gadgetbridge.org/" target="_blank" rel="noopener" style="color:var(--accent);">Gadgetbridge</a>, the open-source Android app for wearables.</li>
+      <li><strong>It doesn't call itself an R02.</strong> Mine advertises as "COLMI Ring 2", so the client's scan never found it, and Gadgetbridge doesn't recognise the name either. It speaks the R02 protocol all the same.</li>
+      <li><strong>It hung up on my laptop.</strong> The ring also pretends to be an input device. Linux then tries to pair with it, the ring (already paired with my phone) refuses, and drops the connection. One line in the Bluetooth config stopped that, and the phone keeps its pairing.</li>
+      <li><strong>Whose clock is it?</strong> The ring has no time zones, just a wall clock. The phone app sets it to local time; the Python client assumed UTC. Everything now runs on Stockholm time, so phone and laptop agree.</li>
+    </ul>
+
+    <!-- Screenshots -->
+    <p class="section-label">Screenshots</p>
+    <div class="screens-pending">Coming once the ring has a few weeks of nights to show.</div>
+
+    <p class="section-label">How it was made</p>
+    <p class="section-note">
+      Built in an evening with Claude Code, starting the day the ring arrived. The first hour went on getting the laptop to see the ring at all, the rest on storage, the dashboard and the sleep protocol. The dashboard is a single HTML file with the data baked in: no server, nothing to host. Then the ring went for its first swim.
+    </p>
+
+    <!-- Stack -->
+    <p class="section-label">Stack</p>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-title">Hardware</div>
+        <div class="stack-value">Colmi R02 smart ring (sold as "Colmi Ring 2"), around 500 kr</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Bluetooth</div>
+        <div class="stack-value">Python 3.12, Bleak on BlueZ, <code>colmi_r02_client</code> plus my own sleep and SpO2 module</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Storage</div>
+        <div class="stack-value">One local SQLite file. The raw data stays out of git</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Dashboard</div>
+        <div class="stack-value">A static HTML page with hand-drawn SVG charts, light and dark mode</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">DQSIS · Side Project · One Ring to Track Them All · Updated 7 December 2026</footer>
+
+</div>
+</body>
+</html>
