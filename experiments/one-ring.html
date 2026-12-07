@@ -105,12 +105,19 @@
   }
   .points li strong { color: var(--ink); }
 
-  /* ── Screenshots placeholder ── */
-  .screens-pending {
-    border: 1px dashed var(--border);
-    padding: 28px 20px;
-    text-align: center;
-    font-size: 0.82rem;
+  /* ── Screenshots ── */
+  .shots { display: grid; gap: 20px; margin-bottom: 1rem; }
+  .shots figure { border: 1px solid var(--border); background: var(--panel); padding: 8px; }
+  .shots img { display: block; width: 100%; border: 1px solid var(--border); }
+  .shots figcaption {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 8px 2px 0;
+  }
+  .screens-note {
+    font-size: 0.78rem;
     color: var(--mid);
     font-style: italic;
     margin-bottom: 3rem;
@@ -174,7 +181,21 @@
 
     <!-- Screenshots -->
     <p class="section-label">Screenshots</p>
-    <div class="screens-pending">Coming once the ring has a few weeks of nights to show.</div>
+    <div class="shots">
+      <figure>
+        <img src="images/one-ring/sleep.jpg" alt="Dashboard top: summary tiles for sleep, SpO2, resting heart rate, latest heart rate, steps and battery; last night's sleep stages as a timeline; stacked deep, light, REM and awake bars for 30 nights. Labelled sample data." loading="lazy">
+        <figcaption>Sleep: last night's stages, and the last 30 nights</figcaption>
+      </figure>
+      <figure>
+        <img src="images/one-ring/heart-rate.jpg" alt="Heart rate over 24 hours, low and flat overnight, higher in the day, with a spike during an evening workout. Labelled sample data." loading="lazy">
+        <figcaption>Heart rate, every 15 minutes</figcaption>
+      </figure>
+      <figure>
+        <img src="images/one-ring/trends.jpg" alt="Three 30-day charts: resting heart rate, overnight SpO2 and daily steps. Labelled sample data." loading="lazy">
+        <figcaption>30-day trends</figcaption>
+      </figure>
+    </div>
+    <p class="screens-note">These screenshots use made-up sample data, not my readings. The generator is in the repo (<code>tools/sample_data.py</code>), so you can try the dashboard without a ring.</p>
 
     <p class="section-label">How it was made</p>
     <p class="section-note">
