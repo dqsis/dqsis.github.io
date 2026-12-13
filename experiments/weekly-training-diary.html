@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weekly Training Diary — DQSIS</title>
+<link rel="stylesheet" href="../styles/style.css?v=2026-12-07" />
+<link rel="icon" type="image/png" href="/images/groupworkout_icon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root { --accent: var(--blue); }
+
+  .content { margin-bottom: 2rem; }
+
+  /* ── Week strip: one cell per day, filled on training days ── */
+  .week { display: flex; gap: 4px; margin-top: 1.25rem; max-width: 320px; }
+  .week span {
+    flex: 1; height: 26px; border: 1px solid var(--border);
+    font-size: 0.6rem; letter-spacing: 0.06em; color: var(--mid);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px;
+  }
+  .week span.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  /* ── CTA row ── */
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    margin-bottom: 3rem;
+  }
+  .cta-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .cta-link:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-note {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-bottom: 2rem;
+  }
+  .section-note code, .points code, .stack-value code {
+    font-size: 0.8rem;
+    background: var(--panel);
+    padding: 1px 5px;
+  }
+
+  /* ── Terminal sample ── */
+  .terminal {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 8px;
+    margin-bottom: 1rem;
+  }
+  .terminal pre {
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  .terminal .prompt { color: var(--accent); font-weight: 700; }
+  .terminal figcaption {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 8px 2px 0;
+  }
+  .screens-note {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 3rem;
+  }
+
+  /* ── Flow: watch → intervals.icu → training → review ── */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 600px) { .flow { grid-template-columns: 1fr 1fr; } }
+  .flow div {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 12px 12px 14px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .flow strong { display: block; color: var(--ink); font-size: 0.82rem; margin-bottom: 4px; }
+
+  /* ── Stack grid ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 500px) { .stack-grid { grid-template-columns: 1fr; } }
+  .stack-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+  }
+  .stack-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stack-value {
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* ── Points ── */
+  .points { list-style: none; margin-bottom: 3rem; max-width: 62ch; }
+  .points li {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    padding: 6px 0 6px 1.1rem;
+    position: relative;
+  }
+  .points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .points li strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem 4rem; }
+    .site-header { padding: 1.25rem 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Site header -->
+  <header class="site-header">
+    <a href="https://dqsis.com" class="site-logo" target="_blank" rel="noopener">
+      <img src="https://dqsis.com/images/groupworkout_icon.png" alt="DQSIS logo">
+      <span class="site-logo-name">DQSIS<span class="site-logo-sub">Dimitrios Kiousis</span></span>
+    </a>
+    <span class="site-nav">Experiments</span>
+  </header>
+
+  <!-- Page header -->
+  <header class="header">
+    <p class="eyebrow">Command Line · Side Project</p>
+    <h1 class="title">Weekly Training Diary.<br><em>One Command, One Week of Sweat.</em></h1>
+    <p class="subtitle">Every Sunday I write a weekly review. The training part used to mean scrolling through the Garmin app and copying numbers by hand. Now I type <code>training</code> and get the week as a ready-to-paste table: every session, its time, heart rate and load, and a one-line total.</p>
+    <div class="week" aria-hidden="true">
+      <span>M</span><span class="on">T</span><span>W</span><span class="on">T</span><span>F</span><span>S</span><span class="on">S</span>
+    </div>
+    <div class="cta-row">
+      <a class="cta-link" href="https://github.com/dqsis/weekly-training-diary" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <!-- What it is -->
+    <p class="section-label">What it does</p>
+    <p class="section-note">
+      My weekly review lives in Obsidian, as plain Markdown. So the training summary should be Markdown too: a table I can paste in and read a year from now without any app. <code>training</code> prints exactly that, for this week, last week or any ISO week I ask for.
+    </p>
+    <figure class="terminal">
+      <pre><span class="prompt">$</span> training
+### Training 2026-W50 (07 Dec – 13 Dec)
+
+| Day    | Type            | Workout     | Time | Distance | Avg HR | Load |
+|--------|-----------------|-------------|------|----------|--------|------|
+| Tue 08 | Run             | Easy run    | 0:52 | 8.2 km   | 138    | 52   |
+| Thu 10 | Weight Training | Strength    | 0:45 | –        | 112    | 30   |
+| Sun 13 | Hike            | Forest loop | 1:40 | 7.9 km   | 121    | 48   |
+
+**Week:** 3 sessions, 3:17 h, 16.1 km, load 130.
+Hike 1× (1:40), Run 1× (0:52), Weight Training 1× (0:45).</pre>
+      <figcaption>What lands in the weekly review</figcaption>
+    </figure>
+    <p class="screens-note">Sample data, not my workouts. Columns padded here for reading; the real output is plain Markdown.</p>
+
+    <!-- How it works -->
+    <p class="section-label">How it works</p>
+    <div class="flow">
+      <div><strong>1 · The watch</strong>My Garmin records the workout and syncs to Garmin Connect, as always.</div>
+      <div><strong>2 · intervals.icu</strong>A free training site with an official Garmin connection. It receives every workout within minutes.</div>
+      <div><strong>3 · <code>training</code></strong>Asks intervals.icu for the week with my personal API key, and formats the answer.</div>
+      <div><strong>4 · The review</strong>I paste the block next to my nutrition notes and write about how the week felt.</div>
+    </div>
+
+    <!-- The tricky parts -->
+    <p class="section-label">What made it interesting</p>
+    <ul class="points">
+      <li><strong>Garmin has no door for one person.</strong> Its official API is for companies. The unofficial libraries log in as you, with your password, and they all broke when Garmin changed its login in March 2026. Going through intervals.icu, an official Garmin partner, means a simple API key and no password on my laptop.</li>
+      <li><strong>Strava wanted a subscription.</strong> Since mid-2026 its API and its official AI connector are tied to a paid plan, and its terms are strict about AI tools. My account is free, and I'd switched the Garmin sync off anyway.</li>
+      <li><strong>The key was right, the answer was 403.</strong> intervals.icu sits behind Cloudflare, which turns away anything that introduces itself as Python. One line, a User-Agent of its own, and the door opened.</li>
+      <li><strong>History arrives when Garmin feels like it.</strong> On connecting, Garmin sends your older workouts on its own schedule: hours, days, sometimes never. Asking again makes it worse, because Garmin rejects repeat requests. The weekly diary only needs this week, so I let it be.</li>
+      <li><strong>Deliberately small.</strong> No database, no dashboard, no scheduled job. The review stays something I write myself; the tool only saves me the copying.</li>
+    </ul>
+
+    <p class="section-label">How it was made</p>
+    <p class="section-note">
+      Built with Claude Code over two short sessions. The first went on choosing the route (Garmin directly, Strava or intervals.icu) and writing the tool. The second waited for my first real workout to sync, so the field names could be checked against real data instead of guessed. It's the quieter successor to <a href="one-ring.html" style="color:var(--accent);">One Ring to Track Them All</a>: less hardware, more Sunday-evening usefulness.
+    </p>
+
+    <!-- Stack -->
+    <p class="section-label">Stack</p>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-title">Watch</div>
+        <div class="stack-value">Garmin Instinct 2X Solar, syncing to Garmin Connect</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Data</div>
+        <div class="stack-value">intervals.icu (free account), REST API with a personal key</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Tool</div>
+        <div class="stack-value">One Python file, standard library only. Key kept in <code>~/.config</code>, never in the repo</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Output</div>
+        <div class="stack-value">A Markdown table and a week summary, pasted into my Obsidian weekly review</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">DQSIS · Side Project · Weekly Training Diary · Updated 13 December 2026</footer>
+
+</div>
+</body>
+</html>
