@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fretronome — DQSIS</title>
+<link rel="stylesheet" href="../styles/style.css?v=2026-12-07" />
+<link rel="icon" type="image/png" href="/images/groupworkout_icon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root { --accent: var(--terracotta); }
+
+  .content { margin-bottom: 2rem; }
+
+  /* ── Bar strip: eight eighth notes, the rest dashed ── */
+  .bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 1.25rem; max-width: 360px; }
+  .bars span {
+    height: 26px; border: 1px solid var(--border);
+    font-size: 0.6rem; color: var(--mid);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px;
+  }
+  .bars span.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .bars span.rest { border: 1.5px dashed var(--blue); color: var(--blue); }
+
+  /* ── CTA row ── */
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    margin-bottom: 3rem;
+  }
+  .cta-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .cta-link:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-note {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-bottom: 2rem;
+  }
+  .section-note code, .points code, .stack-value code {
+    font-size: 0.8rem;
+    background: var(--panel);
+    padding: 1px 5px;
+  }
+
+  /* ── Flow: watch → intervals.icu → training → review ── */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 600px) { .flow { grid-template-columns: 1fr 1fr; } }
+  .flow div {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 12px 12px 14px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .flow strong { display: block; color: var(--ink); font-size: 0.82rem; margin-bottom: 4px; }
+
+  /* ── Stack grid ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 500px) { .stack-grid { grid-template-columns: 1fr; } }
+  .stack-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+  }
+  .stack-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stack-value {
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* ── Points ── */
+  .points { list-style: none; margin-bottom: 3rem; max-width: 62ch; }
+  .points li {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    padding: 6px 0 6px 1.1rem;
+    position: relative;
+  }
+  .points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .points li strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem 4rem; }
+    .site-header { padding: 1.25rem 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Site header -->
+  <header class="site-header">
+    <a href="https://dqsis.com" class="site-logo" target="_blank" rel="noopener">
+      <img src="https://dqsis.com/images/groupworkout_icon.png" alt="DQSIS logo">
+      <span class="site-logo-name">DQSIS<span class="site-logo-sub">Dimitrios Kiousis</span></span>
+    </a>
+    <span class="site-nav">Experiments</span>
+  </header>
+
+  <!-- Page header -->
+  <header class="header">
+    <p class="eyebrow">Guitar · Side Project</p>
+    <h1 class="title">Fretronome.<br><em>Practise Slowly, Then Kick Start.</em></h1>
+    <p class="subtitle">My guitar teacher hands me a song, and I learn the notes quickly enough. Then the rests and the tempo eat me alive. Fretronome is a practice player in the browser: it loops the hard bars, lights up every eighth note and every silence, and lets me raise the tempo once a section is solid.</p>
+    <div class="bars" aria-hidden="true">
+      <span>1</span><span>&amp;</span><span>2</span><span>&amp;</span><span class="rest">3</span><span class="on">&amp;</span><span class="on">4</span><span class="on">&amp;</span>
+    </div>
+    <div class="cta-row">
+      <a class="cta-link" href="/fretronome/">Open Fretronome →</a>
+      <a class="cta-link" href="https://github.com/dqsis/fretronome" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <p class="section-label">The problem</p>
+    <p class="section-note">
+      The first song is Rory Gallagher's <em>Shinkicker</em>: a boogie at 154 BPM. Its intro riff stops dead on beat 3 and comes back with three accents on the "and". The verses hide three bars of 2/4, and the bridge is all chords that ring while you count. A metronome clicks the same way through notes and silences, so it never shows you where you rush. I wanted something that does.
+    </p>
+
+    <p class="section-label">What it does</p>
+    <div class="flow">
+      <div><strong>1 · Pick a section</strong>The intro riff, only the stop bar, the 2/4 turn, the bridge, or all 40 bars up to the solo.</div>
+      <div><strong>2 · Watch the grid</strong>Each eighth note lights up as it plays. Rests are dashed blue boxes, with an optional tick.</div>
+      <div><strong>3 · Get warned</strong>"Next: the 2/4 bar" shows up one bar early. Gap mode goes silent for a bar to test your time.</div>
+      <div><strong>4 · Go faster</strong>Mark a section solid at a tempo, nudge the slider up, repeat until 154.</div>
+    </div>
+
+    <p class="section-label">What made it interesting</p>
+    <ul class="points">
+      <li><strong>Reading the tab properly.</strong> I'd first described the riff's pause as falling on beat 4. Zoomed in, the PDF said beat 3. Tied notes in the bridge needed the same care: which chords are struck and which only ring.</li>
+      <li><strong>Timing in a browser.</strong> JavaScript timers drift. The player schedules sound on the Web Audio clock a little ahead of time, and the grid follows that clock, so what you see matches what you hear.</li>
+      <li><strong>A guitar with no samples.</strong> Two detuned sawtooth waves through a distortion curve and a low-pass filter. It sounds nothing like Rory's Strat, but it marks exactly where each note and rest falls.</li>
+      <li><strong>The tab is drawn, not copied.</strong> My teacher's PDF stays on my drive. Every bar is my own transcription, stored as frets and eighth-note positions. The same data draws the tab, the chord boxes and the sound.</li>
+      <li><strong>One player, many songs.</strong> Each song is a single data file. The next song my teacher assigns is a new file, not a new app.</li>
+    </ul>
+
+    <p class="section-label">How it was made</p>
+    <p class="section-note">
+      Built with Claude Code in one afternoon. It started as a one-page trainer for a single riff, picked up the tab, the chord boxes and the bridge, and only then became a project with a name. Listening through the microphone and judging my timing is the next idea on the list.
+    </p>
+
+    <!-- Stack -->
+    <p class="section-label">Stack</p>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-title">Sound</div>
+        <div class="stack-value">Web Audio API: a look-ahead scheduler, a small synth and a click</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Visuals</div>
+        <div class="stack-value">Plain HTML grid, tab and chord boxes drawn as SVG</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Songs</div>
+        <div class="stack-value">One JavaScript data file per song: notes, frets, sections, warnings</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Hosting</div>
+        <div class="stack-value">GitHub Pages. No libraries, no build step. Progress stays in your browser</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">DQSIS · Side Project · Fretronome · Updated 15 December 2026</footer>
+
+</div>
+</body>
+</html>
