@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Umbrella or Not — DQSIS</title>
+<link rel="stylesheet" href="../styles/style.css?v=2026-12-07" />
+<link rel="icon" type="image/png" href="/images/groupworkout_icon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root { --accent: var(--blue); }
+
+  .content { margin-bottom: 2rem; }
+
+  /* ── Sky strip: four Yr icons ── */
+  .sky-strip { display: flex; gap: 10px; margin-top: 1.25rem; }
+  .sky-strip img { width: 40px; height: 40px; border: 1px solid var(--border); padding: 4px; background: var(--bg); }
+
+  /* ── CTA row ── */
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    margin-bottom: 3rem;
+  }
+  .cta-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .cta-link:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-note {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-bottom: 2rem;
+  }
+  .section-note code, .points code, .stack-value code {
+    font-size: 0.8rem;
+    background: var(--panel);
+    padding: 1px 5px;
+  }
+
+  /* ── Flow: watch → intervals.icu → training → review ── */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 600px) { .flow { grid-template-columns: 1fr 1fr; } }
+  .flow div {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 12px 12px 14px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .flow strong { display: block; color: var(--ink); font-size: 0.82rem; margin-bottom: 4px; }
+
+  /* ── Stack grid ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 500px) { .stack-grid { grid-template-columns: 1fr; } }
+  .stack-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+  }
+  .stack-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stack-value {
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* ── Points ── */
+  .points { list-style: none; margin-bottom: 3rem; max-width: 62ch; }
+  .points li {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    padding: 6px 0 6px 1.1rem;
+    position: relative;
+  }
+  .points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .points li strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem 4rem; }
+    .site-header { padding: 1.25rem 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Site header -->
+  <header class="site-header">
+    <a href="https://dqsis.com" class="site-logo" target="_blank" rel="noopener">
+      <img src="https://dqsis.com/images/groupworkout_icon.png" alt="DQSIS logo">
+      <span class="site-logo-name">DQSIS<span class="site-logo-sub">Dimitrios Kiousis</span></span>
+    </a>
+    <span class="site-nav">Experiments</span>
+  </header>
+
+  <!-- Page header -->
+  <header class="header">
+    <p class="eyebrow">Weather · Side Project</p>
+    <h1 class="title">Umbrella or Not.<br><em>Two Cities, Two Hours at a Time.</em></h1>
+    <p class="subtitle">Göteborg is home. Athens is the other place I keep checking. Weather apps show one city at a time, and they are full of things I never look at. I wanted one table: where I am, Göteborg and Athens side by side, in 2-hour blocks, with the block I'm in highlighted.</p>
+    <div class="sky-strip" aria-hidden="true">
+      <img src="/umbrella-or-not/assets/icons/clearsky_day.svg" alt="">
+      <img src="/umbrella-or-not/assets/icons/partlycloudy_day.svg" alt="">
+      <img src="/umbrella-or-not/assets/icons/cloudy.svg" alt="">
+      <img src="/umbrella-or-not/assets/icons/rain.svg" alt="">
+    </div>
+    <div class="cta-row">
+      <a class="cta-link" href="/umbrella-or-not/">Open Umbrella or Not →</a>
+      <a class="cta-link" href="https://github.com/dqsis/umbrella-or-not" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <p class="section-label">The question</p>
+    <p class="section-note">
+      Most mornings I need one answer: do I take an umbrella? A close second: how hard is the wind blowing? The answer is in every forecast, but it's buried under radar maps and ads. The design started as a pencil sketch on a sheet of paper: three columns, rows every two hours, temperature, wind in Beaufort and rain.
+    </p>
+
+    <p class="section-label">What it shows</p>
+    <div class="flow">
+      <div><strong>Where</strong>Your current location (from the browser), Göteborg and Athens, side by side.</div>
+      <div><strong>When</strong>2-hour rows from 06 to 24 in your local time. The current block is highlighted. Arrows step two days ahead.</div>
+      <div><strong>Wind</strong>The strongest wind in the block in Beaufort, with an arrow showing which way it blows.</div>
+      <div><strong>Sky</strong>Yr's weather icon for the roughest hour in the block, and the total rain in mm.</div>
+    </div>
+
+    <p class="section-label">What made it interesting</p>
+    <ul class="points">
+      <li><strong>No backend.</strong> The page calls MET Norway's forecast API, the one behind yr.no, straight from the browser. The browser's own cache follows MET's expiry times, so reloading doesn't hammer their servers.</li>
+      <li><strong>Turning hours into blocks.</strong> MET gives hourly values. Each row averages the temperature, takes the strongest wind and adds up the rain. For the icon it picks the worst hour: thunder beats snow, snow beats rain, rain beats cloud.</li>
+      <li><strong>One clock for three places.</strong> Athens is an hour ahead of Göteborg. The rows follow the clock of the device you're on, so every row is the same moment in all three columns.</li>
+      <li><strong>The forecast gets coarser.</strong> MET gives hourly data for about two and a half days, then only 6-hour steps. Rows that rely on the coarser data are marked <code>~</code>.</li>
+      <li><strong>Where am I?</strong> The "Here" column uses the browser's location. On my Arch Linux laptop, Chromium can't find it: it lacks the Google key its location service needs. Chrome and phones work fine.</li>
+    </ul>
+
+    <p class="section-label">How it was made</p>
+    <p class="section-note">
+      Built with Claude Code in one morning, from a photo of the pencil sketch. The dots for rain didn't survive first contact with a real user (me), so they became Yr's open-source weather icons. The name came last, as names do.
+    </p>
+
+    <!-- Stack -->
+    <p class="section-label">Stack</p>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-title">Data</div>
+        <div class="stack-value">MET Norway Locationforecast 2.0, free under CC BY 4.0</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Icons</div>
+        <div class="stack-value">Yr weather icons (MIT), stored with the site. Wind arrows drawn as SVG</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Page</div>
+        <div class="stack-value">Plain HTML, CSS and JavaScript. No libraries, no build step</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-title">Hosting</div>
+        <div class="stack-value">GitHub Pages. No server, no API key, no cookies</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">DQSIS · Side Project · Umbrella or Not · Updated 19 December 2026</footer>
+
+</div>
+</body>
+</html>
