@@ -229,6 +229,13 @@ a:hover {
   color: var(--pink);
 }
 
+.group-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mid);
+  margin: 0 0 0.6rem;
+}
+
 /* ── Progress bar ── */
 .progress-wrap {
   margin: 0 0 3rem;
